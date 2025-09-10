@@ -546,11 +546,19 @@ class AccessibilityLab {
     setComplexity(level) {
         this.currentComplexity = level;
         
-        // Update active button
-        document.querySelectorAll('.complexity-btn').forEach(btn => {
-            btn.classList.remove('active');
-        });
-        document.querySelector(`[data-level="${level}"]`).classList.add('active');
+        // Only update buttons if they exist on this page
+        const complexityButtons = document.querySelectorAll('.complexity-btn');
+        if (complexityButtons.length > 0) {
+            // Update active button
+            complexityButtons.forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            const levelElement = document.querySelector(`[data-level="${level}"]`);
+            if (levelElement) {
+                levelElement.classList.add('active');
+            }
+        }
         
         // Update adaptive text
         const adaptiveText = document.querySelector('.adaptive-text');
@@ -1535,12 +1543,19 @@ class AccessibilityLab {
 
     loadPreferences() {
         // Load saved accessibility preferences
-        const saved = localStorage.getItem('accessibility-preferences');
-        if (saved) {
-            const prefs = JSON.parse(saved);
-            if (prefs.complexity) {
-                this.setComplexity(prefs.complexity);
+        try {
+            const saved = localStorage.getItem('accessibility-preferences');
+            if (saved) {
+                const prefs = JSON.parse(saved);
+                if (prefs.complexity && document.querySelector('.complexity-btn')) {
+                    // Only set complexity if complexity buttons exist on this page
+                    this.setComplexity(prefs.complexity);
+                }
             }
+        } catch (error) {
+            console.log('Could not load preferences:', error.message);
+            // Clear corrupted preferences
+            localStorage.removeItem('accessibility-preferences');
         }
     }
 
@@ -1567,6 +1582,803 @@ class AccessibilityLab {
         }, 30000); // Save every 30 seconds
     }
 
+    // === COMPREHENSIVE DISABILITY SIMULATIONS WITH ASSISTIVE TOOLS ===
+    
+    // ========== VISUAL IMPAIRMENTS ==========
+    
+    simulateMacularDegeneration() {
+        console.log('👁️ Simulating macular degeneration...');
+        if (document.getElementById('macular-degeneration')) {
+            this.disableMacularDegeneration();
+            return;
+        }
+        
+        const macularStyle = document.createElement('style');
+        macularStyle.id = 'macular-degeneration';
+        macularStyle.textContent = `
+            body::before {
+                content: "";
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: radial-gradient(ellipse at center, 
+                    transparent 15%, 
+                    rgba(0,0,0,0.3) 25%,
+                    rgba(0,0,0,0.8) 40%,
+                    rgba(0,0,0,0.95) 60%);
+                pointer-events: none;
+                z-index: 99998;
+                animation: macularPulse 3s ease-in-out infinite;
+            }
+            
+            @keyframes macularPulse {
+                0%, 100% { opacity: 0.9; }
+                50% { opacity: 1; }
+            }
+            
+            .macular-helper {
+                position: fixed;
+                bottom: 20px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: #ff9800;
+                color: white;
+                padding: 15px 25px;
+                border-radius: 25px;
+                font-weight: bold;
+                z-index: 99999;
+                box-shadow: 0 4px 20px rgba(255, 152, 0, 0.4);
+            }
+            
+            /* Assistive tool: Edge enhancement */
+            .macular-mode * {
+                text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+                outline: 1px solid rgba(0,0,0,0.1) !important;
+            }
+            
+            .macular-mode button,
+            .macular-mode a {
+                border: 3px solid #ff9800 !important;
+                font-size: 120% !important;
+                font-weight: bold !important;
+            }
+        `;
+        document.head.appendChild(macularStyle);
+        document.body.classList.add('macular-mode');
+        
+        const helper = document.createElement('div');
+        helper.className = 'macular-helper';
+        helper.innerHTML = '👁️ Macular Degeneration Mode - Central vision loss simulated';
+        document.body.appendChild(helper);
+        
+        this.announceToScreenReader('Macular degeneration simulation active - central vision obscured');
+    }
+    
+    disableMacularDegeneration() {
+        document.getElementById('macular-degeneration')?.remove();
+        document.body.classList.remove('macular-mode');
+        document.querySelector('.macular-helper')?.remove();
+        this.announceToScreenReader('Macular degeneration simulation disabled');
+    }
+    
+    simulateCataracts() {
+        console.log('👁️ Simulating cataracts...');
+        if (document.getElementById('cataracts-simulation')) {
+            this.disableCataracts();
+            return;
+        }
+        
+        const cataractsStyle = document.createElement('style');
+        cataractsStyle.id = 'cataracts-simulation';
+        cataractsStyle.textContent = `
+            .cataracts-mode {
+                position: relative;
+            }
+            
+            .cataracts-mode::after {
+                content: "";
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: rgba(255, 255, 200, 0.3);
+                backdrop-filter: blur(3px);
+                pointer-events: none;
+                z-index: 99998;
+            }
+            
+            .cataracts-mode * {
+                filter: blur(0.5px) brightness(0.8) contrast(0.7);
+            }
+            
+            /* Assistive tool: High contrast mode */
+            .cataracts-assist button,
+            .cataracts-assist a,
+            .cataracts-assist input {
+                background: white !important;
+                color: black !important;
+                border: 4px solid black !important;
+                font-size: 125% !important;
+                font-weight: 900 !important;
+                letter-spacing: 0.5px !important;
+            }
+            
+            .cataracts-indicator {
+                position: fixed;
+                top: 20px;
+                left: 20px;
+                background: #2196F3;
+                color: white;
+                padding: 12px 20px;
+                border-radius: 20px;
+                z-index: 99999;
+                font-weight: bold;
+            }
+        `;
+        document.head.appendChild(cataractsStyle);
+        document.body.classList.add('cataracts-mode', 'cataracts-assist');
+        
+        const indicator = document.createElement('div');
+        indicator.className = 'cataracts-indicator';
+        indicator.innerHTML = '👁️ Cataracts: Cloudy vision + High contrast assist';
+        document.body.appendChild(indicator);
+        
+        this.announceToScreenReader('Cataracts simulation with high contrast assistance enabled');
+    }
+    
+    disableCataracts() {
+        document.getElementById('cataracts-simulation')?.remove();
+        document.body.classList.remove('cataracts-mode', 'cataracts-assist');
+        document.querySelector('.cataracts-indicator')?.remove();
+        this.announceToScreenReader('Cataracts simulation disabled');
+    }
+    
+    simulateGlaucoma() {
+        console.log('👁️ Simulating glaucoma (tunnel vision)...');
+        if (document.getElementById('glaucoma-simulation')) {
+            this.disableGlaucoma();
+            return;
+        }
+        
+        const glaucomaStyle = document.createElement('style');
+        glaucomaStyle.id = 'glaucoma-simulation';
+        glaucomaStyle.textContent = `
+            .glaucoma-overlay {
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: radial-gradient(circle at center,
+                    transparent 20%,
+                    rgba(0,0,0,0.4) 30%,
+                    rgba(0,0,0,0.9) 45%,
+                    black 65%);
+                pointer-events: none;
+                z-index: 99998;
+            }
+            
+            /* Assistive tool: Peripheral indicators */
+            .glaucoma-mode button::before,
+            .glaucoma-mode a::before {
+                content: "→";
+                position: absolute;
+                left: -25px;
+                color: #4CAF50;
+                font-weight: bold;
+                font-size: 20px;
+                animation: point 1s ease-in-out infinite;
+            }
+            
+            @keyframes point {
+                0%, 100% { transform: translateX(0); }
+                50% { transform: translateX(5px); }
+            }
+            
+            .glaucoma-guide {
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                width: 300px;
+                height: 300px;
+                border: 3px dashed #4CAF50;
+                border-radius: 50%;
+                pointer-events: none;
+                z-index: 99997;
+                opacity: 0.5;
+            }
+        `;
+        document.head.appendChild(glaucomaStyle);
+        document.body.classList.add('glaucoma-mode');
+        
+        const overlay = document.createElement('div');
+        overlay.className = 'glaucoma-overlay';
+        document.body.appendChild(overlay);
+        
+        const guide = document.createElement('div');
+        guide.className = 'glaucoma-guide';
+        document.body.appendChild(guide);
+        
+        this.announceToScreenReader('Glaucoma simulation active - peripheral vision loss with navigation guides');
+    }
+    
+    disableGlaucoma() {
+        document.getElementById('glaucoma-simulation')?.remove();
+        document.body.classList.remove('glaucoma-mode');
+        document.querySelector('.glaucoma-overlay')?.remove();
+        document.querySelector('.glaucoma-guide')?.remove();
+        this.announceToScreenReader('Glaucoma simulation disabled');
+    }
+    
+    // ========== COGNITIVE DISABILITIES ==========
+    
+    simulateDyslexia() {
+        console.log('📖 Simulating dyslexia...');
+        if (document.getElementById('dyslexia-simulation')) {
+            this.disableDyslexiaSimulation();
+            return;
+        }
+        
+        const dyslexiaStyle = document.createElement('style');
+        dyslexiaStyle.id = 'dyslexia-simulation';
+        dyslexiaStyle.textContent = `
+            @font-face {
+                font-family: 'OpenDyslexic';
+                src: url('data:font/woff2;base64,') format('woff2');
+                font-weight: normal;
+                font-style: normal;
+            }
+            
+            .dyslexia-mode * {
+                font-family: 'Comic Sans MS', 'OpenDyslexic', sans-serif !important;
+                line-height: 2 !important;
+                letter-spacing: 0.15em !important;
+                word-spacing: 0.3em !important;
+            }
+            
+            .dyslexia-mode p,
+            .dyslexia-mode span,
+            .dyslexia-mode div {
+                background: linear-gradient(
+                    180deg,
+                    rgba(255,255,200,0.3) 0%,
+                    rgba(200,255,255,0.3) 50%,
+                    rgba(255,200,255,0.3) 100%
+                );
+                padding: 5px !important;
+            }
+            
+            /* Assistive tool: Reading ruler */
+            .reading-ruler {
+                position: fixed;
+                left: 0;
+                right: 0;
+                height: 40px;
+                background: rgba(255, 255, 0, 0.2);
+                border: 2px solid #FFD700;
+                pointer-events: none;
+                z-index: 99997;
+                transition: top 0.3s ease;
+            }
+            
+            /* Letter animation for common confusions */
+            @keyframes letterWobble {
+                0%, 100% { transform: rotateY(0deg); }
+                50% { transform: rotateY(180deg); }
+            }
+            
+            .dyslexia-mode b,
+            .dyslexia-mode d {
+                display: inline-block;
+                animation: letterWobble 5s ease-in-out infinite;
+            }
+            
+            .dyslexia-toolbar {
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                background: white;
+                border: 3px solid #FFD700;
+                border-radius: 10px;
+                padding: 15px;
+                z-index: 99999;
+                box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            }
+            
+            .dyslexia-toolbar button {
+                margin: 5px;
+                padding: 8px 15px;
+                background: #FFD700;
+                border: none;
+                border-radius: 5px;
+                font-weight: bold;
+                cursor: pointer;
+            }
+        `;
+        document.head.appendChild(dyslexiaStyle);
+        document.body.classList.add('dyslexia-mode');
+        
+        // Add reading ruler
+        const ruler = document.createElement('div');
+        ruler.className = 'reading-ruler';
+        ruler.style.top = '100px';
+        document.body.appendChild(ruler);
+        
+        // Track mouse for reading ruler
+        document.addEventListener('mousemove', (e) => {
+            if (ruler && document.body.classList.contains('dyslexia-mode')) {
+                ruler.style.top = `${e.clientY - 20}px`;
+            }
+        });
+        
+        // Add toolbar
+        const toolbar = document.createElement('div');
+        toolbar.className = 'dyslexia-toolbar';
+        toolbar.innerHTML = `
+            <strong>Dyslexia Tools:</strong><br>
+            <button onclick="document.body.style.background='#FFFACD'">Cream BG</button>
+            <button onclick="document.body.style.background='#E6F3FF'">Blue BG</button>
+            <button onclick="document.body.style.fontSize='120%'">Larger Text</button>
+        `;
+        document.body.appendChild(toolbar);
+        
+        this.announceToScreenReader('Dyslexia simulation with reading ruler and font tools activated');
+    }
+    
+    disableDyslexiaSimulation() {
+        document.getElementById('dyslexia-simulation')?.remove();
+        document.body.classList.remove('dyslexia-mode');
+        document.querySelector('.reading-ruler')?.remove();
+        document.querySelector('.dyslexia-toolbar')?.remove();
+        document.body.style.background = '';
+        document.body.style.fontSize = '';
+        this.announceToScreenReader('Dyslexia simulation disabled');
+    }
+    
+    simulateADHD() {
+        console.log('🧠 Simulating ADHD experience...');
+        if (document.getElementById('adhd-simulation')) {
+            this.disableADHD();
+            return;
+        }
+        
+        const adhdStyle = document.createElement('style');
+        adhdStyle.id = 'adhd-simulation';
+        adhdStyle.textContent = `
+            /* Distracting animations */
+            @keyframes distraction {
+                0%, 100% { transform: scale(1) rotate(0deg); }
+                25% { transform: scale(1.05) rotate(1deg); }
+                75% { transform: scale(0.95) rotate(-1deg); }
+            }
+            
+            .adhd-mode img,
+            .adhd-mode button {
+                animation: distraction 2s ease-in-out infinite;
+            }
+            
+            /* Random attention grabbers */
+            .distraction-element {
+                position: fixed;
+                width: 50px;
+                height: 50px;
+                background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+                border-radius: 50%;
+                z-index: 99996;
+                animation: float 10s ease-in-out infinite;
+                pointer-events: none;
+            }
+            
+            @keyframes float {
+                0% { transform: translate(0, 0); }
+                33% { transform: translate(200px, -100px); }
+                66% { transform: translate(-150px, 50px); }
+                100% { transform: translate(0, 0); }
+            }
+            
+            /* Assistive tool: Focus mode */
+            .focus-mode-panel {
+                position: fixed;
+                top: 50%;
+                right: 20px;
+                transform: translateY(-50%);
+                background: white;
+                border: 3px solid #9C27B0;
+                border-radius: 15px;
+                padding: 20px;
+                z-index: 99999;
+                box-shadow: 0 4px 20px rgba(156, 39, 176, 0.3);
+            }
+            
+            .focus-timer {
+                font-size: 24px;
+                font-weight: bold;
+                text-align: center;
+                color: #9C27B0;
+                margin: 10px 0;
+            }
+            
+            .focus-mode-panel button {
+                width: 100%;
+                padding: 10px;
+                margin: 5px 0;
+                background: #9C27B0;
+                color: white;
+                border: none;
+                border-radius: 5px;
+                font-weight: bold;
+                cursor: pointer;
+            }
+            
+            /* Highlight current focus area */
+            .adhd-mode *:focus {
+                outline: 4px solid #9C27B0 !important;
+                outline-offset: 4px !important;
+                background: rgba(156, 39, 176, 0.1) !important;
+            }
+        `;
+        document.head.appendChild(adhdStyle);
+        document.body.classList.add('adhd-mode');
+        
+        // Add distracting elements
+        for (let i = 0; i < 3; i++) {
+            const distraction = document.createElement('div');
+            distraction.className = 'distraction-element';
+            distraction.style.left = `${Math.random() * window.innerWidth}px`;
+            distraction.style.top = `${Math.random() * window.innerHeight}px`;
+            distraction.style.animationDelay = `${i * 2}s`;
+            document.body.appendChild(distraction);
+        }
+        
+        // Add focus assistant panel
+        const focusPanel = document.createElement('div');
+        focusPanel.className = 'focus-mode-panel';
+        focusPanel.innerHTML = `
+            <h3>🎯 ADHD Focus Assistant</h3>
+            <div class="focus-timer" id="focus-timer">25:00</div>
+            <button onclick="window.accessibilityLab.startFocusTimer()">Start Focus Timer</button>
+            <button onclick="window.accessibilityLab.hideDistractions()">Hide Distractions</button>
+            <button onclick="window.accessibilityLab.simplifyPage()">Simplify Page</button>
+            <button onclick="document.body.style.filter='grayscale(100%)'">Grayscale Mode</button>
+        `;
+        document.body.appendChild(focusPanel);
+        
+        this.announceToScreenReader('ADHD simulation with focus assistant activated');
+    }
+    
+    disableADHD() {
+        document.getElementById('adhd-simulation')?.remove();
+        document.body.classList.remove('adhd-mode');
+        document.querySelectorAll('.distraction-element').forEach(el => el.remove());
+        document.querySelector('.focus-mode-panel')?.remove();
+        document.body.style.filter = '';
+        this.announceToScreenReader('ADHD simulation disabled');
+    }
+    
+    // Focus timer for ADHD assistant
+    startFocusTimer() {
+        let time = 25 * 60; // 25 minutes
+        const timer = document.getElementById('focus-timer');
+        
+        if (this.focusInterval) {
+            clearInterval(this.focusInterval);
+        }
+        
+        this.focusInterval = setInterval(() => {
+            const minutes = Math.floor(time / 60);
+            const seconds = time % 60;
+            if (timer) {
+                timer.textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+            }
+            
+            if (time <= 0) {
+                clearInterval(this.focusInterval);
+                this.announceToScreenReader('Focus session complete! Take a break.');
+                alert('🎉 Focus session complete! Take a 5-minute break.');
+            }
+            time--;
+        }, 1000);
+    }
+    
+    hideDistractions() {
+        document.querySelectorAll('.distraction-element').forEach(el => {
+            el.style.display = 'none';
+        });
+        document.querySelectorAll('img, video, iframe').forEach(el => {
+            el.style.opacity = '0.2';
+        });
+        this.announceToScreenReader('Distractions minimized');
+    }
+    
+    simplifyPage() {
+        const style = document.createElement('style');
+        style.id = 'simplified-page';
+        style.textContent = `
+            * { animation: none !important; transition: none !important; }
+            img, video, iframe { display: none !important; }
+            * { background: white !important; color: black !important; }
+        `;
+        document.head.appendChild(style);
+        this.announceToScreenReader('Page simplified for focus');
+    }
+    
+    // ========== HEARING IMPAIRMENTS ==========
+    
+    simulateHearingLoss() {
+        console.log('🦻 Simulating hearing loss...');
+        if (document.getElementById('hearing-loss-simulation')) {
+            this.disableHearingLoss();
+            return;
+        }
+        
+        const hearingStyle = document.createElement('style');
+        hearingStyle.id = 'hearing-loss-simulation';
+        hearingStyle.textContent = `
+            /* Visual indicators for audio content */
+            audio, video {
+                border: 4px solid #FF5722 !important;
+                position: relative !important;
+            }
+            
+            audio::before,
+            video::before {
+                content: "🔇 Audio Content - Captions Recommended";
+                position: absolute;
+                top: -30px;
+                left: 0;
+                background: #FF5722;
+                color: white;
+                padding: 5px 10px;
+                border-radius: 5px;
+                font-weight: bold;
+                z-index: 10000;
+            }
+            
+            /* Visual sound indicators */
+            .sound-visualizer {
+                position: fixed;
+                bottom: 20px;
+                left: 20px;
+                width: 200px;
+                height: 100px;
+                background: rgba(0,0,0,0.8);
+                border: 2px solid #FF5722;
+                border-radius: 10px;
+                padding: 10px;
+                z-index: 99999;
+            }
+            
+            .sound-bar {
+                display: inline-block;
+                width: 10px;
+                background: #FF5722;
+                margin: 0 2px;
+                animation: soundWave 0.5s ease-in-out infinite;
+                transform-origin: bottom;
+            }
+            
+            @keyframes soundWave {
+                0%, 100% { height: 20px; }
+                50% { height: 60px; }
+            }
+            
+            /* Caption panel */
+            .caption-panel {
+                position: fixed;
+                bottom: 100px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: black;
+                color: yellow;
+                padding: 20px;
+                border: 3px solid yellow;
+                border-radius: 10px;
+                font-size: 18px;
+                font-weight: bold;
+                z-index: 99999;
+                max-width: 80%;
+                text-align: center;
+            }
+            
+            /* Visual alerts for sound events */
+            .hearing-mode button:active {
+                box-shadow: 0 0 20px #FF5722 !important;
+                animation: pulse 0.5s !important;
+            }
+            
+            @keyframes pulse {
+                0% { transform: scale(1); }
+                50% { transform: scale(1.05); }
+                100% { transform: scale(1); }
+            }
+        `;
+        document.head.appendChild(hearingStyle);
+        document.body.classList.add('hearing-mode');
+        
+        // Add sound visualizer
+        const visualizer = document.createElement('div');
+        visualizer.className = 'sound-visualizer';
+        visualizer.innerHTML = `
+            <div style="color: white; font-size: 12px; margin-bottom: 10px;">Sound Levels</div>
+            ${Array(10).fill(0).map((_, i) => 
+                `<span class="sound-bar" style="animation-delay: ${i * 0.1}s"></span>`
+            ).join('')}
+        `;
+        document.body.appendChild(visualizer);
+        
+        // Add caption panel
+        const captionPanel = document.createElement('div');
+        captionPanel.className = 'caption-panel';
+        captionPanel.innerHTML = '📝 Live Captions: [Sound effects and speech would appear here]';
+        document.body.appendChild(captionPanel);
+        
+        this.announceToScreenReader('Hearing loss simulation with visual indicators activated');
+    }
+    
+    disableHearingLoss() {
+        document.getElementById('hearing-loss-simulation')?.remove();
+        document.body.classList.remove('hearing-mode');
+        document.querySelector('.sound-visualizer')?.remove();
+        document.querySelector('.caption-panel')?.remove();
+        this.announceToScreenReader('Hearing loss simulation disabled');
+    }
+    
+    // ========== AUTISM SPECTRUM ==========
+    
+    simulateAutism() {
+        console.log('♾️ Simulating autism sensory experience...');
+        if (document.getElementById('autism-simulation')) {
+            this.disableAutism();
+            return;
+        }
+        
+        const autismStyle = document.createElement('style');
+        autismStyle.id = 'autism-simulation';
+        autismStyle.textContent = `
+            /* Sensory overload simulation */
+            .autism-mode * {
+                filter: contrast(1.5) brightness(1.2) saturate(1.5);
+            }
+            
+            /* Overwhelming animations */
+            @keyframes sensoryOverload {
+                0% { filter: brightness(1); }
+                50% { filter: brightness(1.3) contrast(1.5); }
+                100% { filter: brightness(1); }
+            }
+            
+            .autism-mode {
+                animation: sensoryOverload 2s ease-in-out infinite;
+            }
+            
+            /* Pattern recognition helper */
+            .pattern-helper {
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: white;
+                border: 3px solid #00BCD4;
+                border-radius: 10px;
+                padding: 15px;
+                z-index: 99999;
+                max-width: 250px;
+            }
+            
+            .pattern-helper h4 {
+                color: #00BCD4;
+                margin: 0 0 10px 0;
+            }
+            
+            /* Routine scheduler */
+            .routine-list {
+                list-style: none;
+                padding: 0;
+                margin: 10px 0;
+            }
+            
+            .routine-list li {
+                background: #E0F7FA;
+                padding: 8px;
+                margin: 5px 0;
+                border-left: 4px solid #00BCD4;
+                border-radius: 4px;
+            }
+            
+            /* Sensory controls */
+            .sensory-controls {
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                background: white;
+                border: 3px solid #00BCD4;
+                border-radius: 10px;
+                padding: 15px;
+                z-index: 99999;
+            }
+            
+            .sensory-controls button {
+                display: block;
+                width: 100%;
+                padding: 10px;
+                margin: 5px 0;
+                background: #00BCD4;
+                color: white;
+                border: none;
+                border-radius: 5px;
+                font-weight: bold;
+                cursor: pointer;
+            }
+            
+            /* Predictable layouts */
+            .autism-mode button,
+            .autism-mode a {
+                transition: none !important;
+                animation: none !important;
+            }
+        `;
+        document.head.appendChild(autismStyle);
+        document.body.classList.add('autism-mode');
+        
+        // Add pattern helper
+        const patternHelper = document.createElement('div');
+        patternHelper.className = 'pattern-helper';
+        patternHelper.innerHTML = `
+            <h4>🧩 Pattern & Routine Helper</h4>
+            <ul class="routine-list">
+                <li>✓ Page loaded</li>
+                <li>→ Navigation available</li>
+                <li>→ Content sections below</li>
+                <li>→ Interactive elements marked</li>
+            </ul>
+            <small>Predictable structure maintained</small>
+        `;
+        document.body.appendChild(patternHelper);
+        
+        // Add sensory controls
+        const sensoryControls = document.createElement('div');
+        sensoryControls.className = 'sensory-controls';
+        sensoryControls.innerHTML = `
+            <h4>🎛️ Sensory Controls</h4>
+            <button onclick="document.body.style.filter='brightness(0.8)'">Reduce Brightness</button>
+            <button onclick="document.body.style.filter='saturate(0.5)'">Reduce Colors</button>
+            <button onclick="document.querySelectorAll('*').forEach(el => el.style.animation='none')">Stop Animations</button>
+            <button onclick="window.accessibilityLab.enableQuietMode()">Quiet Mode</button>
+        `;
+        document.body.appendChild(sensoryControls);
+        
+        this.announceToScreenReader('Autism sensory simulation with comfort controls activated');
+    }
+    
+    disableAutism() {
+        document.getElementById('autism-simulation')?.remove();
+        document.body.classList.remove('autism-mode');
+        document.querySelector('.pattern-helper')?.remove();
+        document.querySelector('.sensory-controls')?.remove();
+        document.body.style.filter = '';
+        this.announceToScreenReader('Autism simulation disabled');
+    }
+    
+    enableQuietMode() {
+        const style = document.createElement('style');
+        style.id = 'quiet-mode';
+        style.textContent = `
+            * {
+                animation: none !important;
+                transition: none !important;
+                transform: none !important;
+            }
+            body {
+                filter: grayscale(50%) brightness(0.9);
+            }
+        `;
+        document.head.appendChild(style);
+        this.announceToScreenReader('Quiet mode enabled - reduced sensory input');
+    }
+    
     // === EXPANDED MOTOR DISABILITY SIMULATIONS ===
     
     simulateSpasticity() {
@@ -2022,6 +2834,126 @@ setTimeout(() => {
     }
 }, 2000);
 
+// === MASTER SIMULATION CONTROL PANEL ===
+window.createSimulationControlPanel = function() {
+    if (document.getElementById('simulation-control-panel')) return;
+    
+    const panel = document.createElement('div');
+    panel.id = 'simulation-control-panel';
+    panel.style.cssText = `
+        position: fixed;
+        top: 50%;
+        left: 20px;
+        transform: translateY(-50%);
+        background: white;
+        border: 3px solid #2196F3;
+        border-radius: 15px;
+        padding: 20px;
+        z-index: 100000;
+        max-height: 80vh;
+        overflow-y: auto;
+        box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+        width: 320px;
+    `;
+    
+    panel.innerHTML = `
+        <h2 style="margin: 0 0 15px 0; color: #2196F3;">♿ Disability Simulation Lab</h2>
+        
+        <div style="margin-bottom: 20px;">
+            <h3 style="color: #333; font-size: 16px; margin: 10px 0;">👁️ Visual Impairments</h3>
+            <button onclick="window.accessibilityLab.simulateMacularDegeneration()" style="display: block; width: 100%; padding: 10px; margin: 5px 0; background: #FF9800; color: white; border: none; border-radius: 5px; cursor: pointer;">Macular Degeneration</button>
+            <button onclick="window.accessibilityLab.simulateCataracts()" style="display: block; width: 100%; padding: 10px; margin: 5px 0; background: #2196F3; color: white; border: none; border-radius: 5px; cursor: pointer;">Cataracts</button>
+            <button onclick="window.accessibilityLab.simulateGlaucoma()" style="display: block; width: 100%; padding: 10px; margin: 5px 0; background: #4CAF50; color: white; border: none; border-radius: 5px; cursor: pointer;">Glaucoma (Tunnel Vision)</button>
+        </div>
+        
+        <div style="margin-bottom: 20px;">
+            <h3 style="color: #333; font-size: 16px; margin: 10px 0;">🧠 Cognitive Disabilities</h3>
+            <button onclick="window.accessibilityLab.simulateDyslexia()" style="display: block; width: 100%; padding: 10px; margin: 5px 0; background: #FFD700; color: black; border: none; border-radius: 5px; cursor: pointer;">Dyslexia</button>
+            <button onclick="window.accessibilityLab.simulateADHD()" style="display: block; width: 100%; padding: 10px; margin: 5px 0; background: #9C27B0; color: white; border: none; border-radius: 5px; cursor: pointer;">ADHD</button>
+            <button onclick="window.accessibilityLab.simulateAphasia()" style="display: block; width: 100%; padding: 10px; margin: 5px 0; background: #E91E63; color: white; border: none; border-radius: 5px; cursor: pointer;">Aphasia</button>
+        </div>
+        
+        <div style="margin-bottom: 20px;">
+            <h3 style="color: #333; font-size: 16px; margin: 10px 0;">🤲 Motor Disabilities</h3>
+            <button onclick="window.accessibilityLab.simulateTremor()" style="display: block; width: 100%; padding: 10px; margin: 5px 0; background: #FF5722; color: white; border: none; border-radius: 5px; cursor: pointer;">Hand Tremors</button>
+            <button onclick="window.accessibilityLab.simulateSpasticity()" style="display: block; width: 100%; padding: 10px; margin: 5px 0; background: #E74C3C; color: white; border: none; border-radius: 5px; cursor: pointer;">Spasticity</button>
+            <button onclick="window.accessibilityLab.simulateLimitedRange()" style="display: block; width: 100%; padding: 10px; margin: 5px 0; background: #F39C12; color: white; border: none; border-radius: 5px; cursor: pointer;">Limited Range</button>
+            <button onclick="window.accessibilityLab.simulateFatigue()" style="display: block; width: 100%; padding: 10px; margin: 5px 0; background: #9B59B6; color: white; border: none; border-radius: 5px; cursor: pointer;">Motor Fatigue</button>
+            <button onclick="window.accessibilityLab.simulateOneHanded()" style="display: block; width: 100%; padding: 10px; margin: 5px 0; background: #2ECC71; color: white; border: none; border-radius: 5px; cursor: pointer;">One-Handed</button>
+        </div>
+        
+        <div style="margin-bottom: 20px;">
+            <h3 style="color: #333; font-size: 16px; margin: 10px 0;">🦻 Sensory Disabilities</h3>
+            <button onclick="window.accessibilityLab.simulateHearingLoss()" style="display: block; width: 100%; padding: 10px; margin: 5px 0; background: #FF5722; color: white; border: none; border-radius: 5px; cursor: pointer;">Hearing Loss</button>
+            <button onclick="window.accessibilityLab.simulateAutism()" style="display: block; width: 100%; padding: 10px; margin: 5px 0; background: #00BCD4; color: white; border: none; border-radius: 5px; cursor: pointer;">Autism Sensory</button>
+        </div>
+        
+        <div style="border-top: 2px solid #eee; padding-top: 15px; margin-top: 15px;">
+            <button onclick="window.clearAllSimulations()" style="display: block; width: 100%; padding: 12px; background: #f44336; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold;">🛑 Clear All Simulations</button>
+            <button onclick="document.getElementById('simulation-control-panel').remove()" style="display: block; width: 100%; padding: 12px; margin-top: 10px; background: #607D8B; color: white; border: none; border-radius: 5px; cursor: pointer;">Close Panel</button>
+        </div>
+        
+        <div style="margin-top: 15px; padding: 10px; background: #f5f5f5; border-radius: 5px;">
+            <small style="color: #666;">
+                <strong>💡 Tips:</strong><br>
+                • Each simulation includes assistive tools<br>
+                • Click again to disable a simulation<br>
+                • Multiple simulations can run together<br>
+                • Look for control panels and helpers
+            </small>
+        </div>
+    `;
+    
+    document.body.appendChild(panel);
+    console.log('✅ Simulation Control Panel created! Use the panel to test various disability simulations.');
+};
+
+// Function to clear all active simulations
+window.clearAllSimulations = function() {
+    const lab = window.accessibilityLab;
+    if (!lab) return;
+    
+    // Visual
+    lab.disableMacularDegeneration();
+    lab.disableCataracts();
+    lab.disableGlaucoma();
+    
+    // Cognitive
+    lab.disableDyslexiaSimulation();
+    lab.disableADHD();
+    
+    // Motor
+    lab.disableTremorMode();
+    lab.disableSpasticity();
+    lab.disableLimitedRange();
+    lab.disableFatigue();
+    lab.disableOneHanded();
+    
+    // Sensory
+    lab.disableHearingLoss();
+    lab.disableAutism();
+    
+    // Clear any simplified pages
+    document.getElementById('simplified-page')?.remove();
+    document.getElementById('quiet-mode')?.remove();
+    
+    // Reset body styles
+    document.body.style.filter = '';
+    document.body.style.background = '';
+    document.body.style.fontSize = '';
+    
+    console.log('✅ All simulations cleared');
+};
+
+// Add shortcut to show panel on page load
+window.addEventListener('load', () => {
+    setTimeout(() => {
+        console.log('💡 Type showSimulations() in console to open the Disability Simulation Control Panel');
+    }, 3000);
+});
+
+window.showSimulations = window.createSimulationControlPanel;
+
 // Add global test functions for debugging
 window.forceShowIndicator = function() {
     showLabReadyIndicator();
@@ -2055,16 +2987,29 @@ window.testTremorSimulation = function() {
 };
 
 // Add test functions for new simulations
-window.testAllMotorSimulations = function() {
-    console.log('🧪 Testing all motor disability simulations...');
-    const lab = window.accessibilityLab || new AccessibilityLab();
+window.testAllSimulations = function() {
+    console.log('🧪 Comprehensive Disability Simulations Available:');
+    console.log('\n=== VISUAL IMPAIRMENTS ===');
+    console.log('• lab.simulateMacularDegeneration() - Central vision loss');
+    console.log('• lab.simulateCataracts() - Cloudy/blurry vision');
+    console.log('• lab.simulateGlaucoma() - Tunnel vision');
     
-    console.log('Available simulations:');
-    console.log('- window.testTremorSimulation()');
-    console.log('- lab.simulateSpasticity()');
-    console.log('- lab.simulateLimitedRange()');
-    console.log('- lab.simulateFatigue()');
-    console.log('- lab.simulateOneHanded()');
+    console.log('\n=== COGNITIVE DISABILITIES ===');
+    console.log('• lab.simulateDyslexia() - Reading difficulties with tools');
+    console.log('• lab.simulateADHD() - Attention challenges with focus timer');
+    
+    console.log('\n=== MOTOR DISABILITIES ===');
+    console.log('• lab.simulateTremor() - Hand tremors with intensity control');
+    console.log('• lab.simulateSpasticity() - Muscle stiffness');
+    console.log('• lab.simulateLimitedRange() - Limited range of motion');
+    console.log('• lab.simulateFatigue() - Motor fatigue');
+    console.log('• lab.simulateOneHanded() - One-handed operation');
+    
+    console.log('\n=== SENSORY DISABILITIES ===');
+    console.log('• lab.simulateHearingLoss() - Deaf/hard of hearing with captions');
+    console.log('• lab.simulateAutism() - Sensory processing differences');
+    
+    console.log('\n💡 Run showSimulations() to open the visual control panel!');
 };
 
 // Export for module usage
