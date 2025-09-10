@@ -2954,6 +2954,143 @@ window.addEventListener('load', () => {
 
 window.showSimulations = window.createSimulationControlPanel;
 
+// Help modal for simulation explanations
+window.showSimulationHelp = function() {
+    if (document.getElementById('simulation-help-modal')) return;
+    
+    const modal = document.createElement('div');
+    modal.id = 'simulation-help-modal';
+    modal.innerHTML = `
+        <div class="simulation-help-content">
+            <button class="close-btn" onclick="document.getElementById('simulation-help-modal').remove()" aria-label="Close help">&times;</button>
+            <h3>🔍 How Disability Simulations Work</h3>
+            
+            <div style="margin-bottom: 20px;">
+                <h4>What These Simulations Do:</h4>
+                <ul style="line-height: 1.6;">
+                    <li><strong>Educational Purpose:</strong> Help you understand how people with different abilities experience websites</li>
+                    <li><strong>Realistic Experience:</strong> Each simulation mimics actual challenges people face daily</li>
+                    <li><strong>Assistive Tools:</strong> Shows the tools and adaptations that help people navigate</li>
+                    <li><strong>Empathy Building:</strong> Creates awareness and understanding of accessibility needs</li>
+                </ul>
+            </div>
+            
+            <div style="margin-bottom: 20px;">
+                <h4>👁️ Vision Simulations:</h4>
+                <ul style="line-height: 1.6;">
+                    <li><strong>Macular Degeneration:</strong> Central vision loss - see how edge enhancement helps</li>
+                    <li><strong>Cataracts:</strong> Cloudy vision - experience high contrast assistance</li>
+                    <li><strong>Glaucoma:</strong> Peripheral vision loss - notice the navigation guides</li>
+                </ul>
+            </div>
+            
+            <div style="margin-bottom: 20px;">
+                <h4>🧠 Cognitive Simulations:</h4>
+                <ul style="line-height: 1.6;">
+                    <li><strong>Dyslexia:</strong> Reading challenges - try the reading ruler and font tools</li>
+                    <li><strong>ADHD:</strong> Attention differences - use the focus timer and distraction controls</li>
+                </ul>
+            </div>
+            
+            <div style="margin-bottom: 20px;">
+                <h4>🤲 Motor Simulations:</h4>
+                <ul style="line-height: 1.6;">
+                    <li><strong>Hand Tremors:</strong> Shaking hands - notice enlarged touch targets</li>
+                    <li><strong>Spasticity:</strong> Muscle stiffness - see how larger buttons help</li>
+                    <li><strong>One-Handed:</strong> Single hand use - observe vertical control layouts</li>
+                </ul>
+            </div>
+            
+            <div style="margin-bottom: 20px;">
+                <h4>🦻 Sensory Simulations:</h4>
+                <ul style="line-height: 1.6;">
+                    <li><strong>Hearing Loss:</strong> Deaf/Hard of Hearing - see visual sound indicators</li>
+                    <li><strong>Autism Sensory:</strong> Sensory processing - try the sensory controls</li>
+                </ul>
+            </div>
+            
+            <div style="background: #f0f8ff; padding: 15px; border-radius: 8px; margin-top: 20px;">
+                <h4 style="color: #0066cc; margin-top: 0;">💡 Pro Tips:</h4>
+                <ul style="margin: 0; line-height: 1.6;">
+                    <li>Look for helper panels and tools that appear with each simulation</li>
+                    <li>Try using the website normally while simulations are active</li>
+                    <li>Notice how assistive tools make interaction possible</li>
+                    <li>Multiple simulations can run together (like real life)</li>
+                    <li>Click "Clear All" to reset and try different combinations</li>
+                </ul>
+            </div>
+            
+            <div style="text-align: center; margin-top: 25px;">
+                <button onclick="document.getElementById('simulation-help-modal').remove()" 
+                        style="background: #0066cc; color: white; border: none; padding: 12px 24px; border-radius: 8px; font-weight: bold; cursor: pointer;">
+                    Got It!
+                </button>
+            </div>
+        </div>
+    `;
+    
+    // Add modal styles
+    modal.style.cssText = `
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0,0,0,0.8);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 100000;
+        padding: 20px;
+    `;
+    
+    const content = modal.querySelector('.simulation-help-content');
+    content.style.cssText = `
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        max-width: 700px;
+        max-height: 85vh;
+        overflow-y: auto;
+        position: relative;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    `;
+    
+    const closeBtn = content.querySelector('.close-btn');
+    closeBtn.style.cssText = `
+        position: absolute;
+        top: 15px;
+        right: 20px;
+        background: none;
+        border: none;
+        font-size: 24px;
+        cursor: pointer;
+        color: #999;
+        width: 30px;
+        height: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    `;
+    
+    document.body.appendChild(modal);
+    
+    // Close on background click
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+            modal.remove();
+        }
+    });
+    
+    // Close on escape key
+    document.addEventListener('keydown', function escapeHandler(e) {
+        if (e.key === 'Escape' && document.getElementById('simulation-help-modal')) {
+            modal.remove();
+            document.removeEventListener('keydown', escapeHandler);
+        }
+    });
+};
+
 // Add global test functions for debugging
 window.forceShowIndicator = function() {
     showLabReadyIndicator();

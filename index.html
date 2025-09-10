@@ -231,6 +231,118 @@
                     </div>
                 </div>
 
+                <!-- Disability Experience Simulations -->
+                <div class="lab-feature" id="disability-simulations">
+                    <h3 class="feature-title">
+                        <span aria-hidden="true">♿</span> Experience Different Abilities
+                    </h3>
+                    <div class="demo-box">
+                        <p class="feature-description">
+                            Try these simulations to understand how people with different abilities experience the web
+                        </p>
+                        
+                        <div class="simulation-categories">
+                            <!-- Visual Impairments -->
+                            <div class="simulation-category">
+                                <h4>👁️ Vision Differences</h4>
+                                <div class="simulation-buttons">
+                                    <button class="simulation-btn vision" onclick="window.accessibilityLab.simulateMacularDegeneration()" aria-describedby="macular-desc">
+                                        <span class="sim-icon">🔍</span>
+                                        <span class="sim-name">Macular Degeneration</span>
+                                        <span class="sim-desc" id="macular-desc">Central vision loss</span>
+                                    </button>
+                                    
+                                    <button class="simulation-btn vision" onclick="window.accessibilityLab.simulateCataracts()" aria-describedby="cataract-desc">
+                                        <span class="sim-icon">☁️</span>
+                                        <span class="sim-name">Cataracts</span>
+                                        <span class="sim-desc" id="cataract-desc">Cloudy, blurry vision</span>
+                                    </button>
+                                    
+                                    <button class="simulation-btn vision" onclick="window.accessibilityLab.simulateGlaucoma()" aria-describedby="glaucoma-desc">
+                                        <span class="sim-icon">🔘</span>
+                                        <span class="sim-name">Glaucoma</span>
+                                        <span class="sim-desc" id="glaucoma-desc">Tunnel vision</span>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- Cognitive Differences -->
+                            <div class="simulation-category">
+                                <h4>🧠 Cognitive Differences</h4>
+                                <div class="simulation-buttons">
+                                    <button class="simulation-btn cognitive" onclick="window.accessibilityLab.simulateDyslexia()" aria-describedby="dyslexia-desc">
+                                        <span class="sim-icon">📖</span>
+                                        <span class="sim-name">Dyslexia</span>
+                                        <span class="sim-desc" id="dyslexia-desc">Reading challenges</span>
+                                    </button>
+                                    
+                                    <button class="simulation-btn cognitive" onclick="window.accessibilityLab.simulateADHD()" aria-describedby="adhd-desc">
+                                        <span class="sim-icon">⚡</span>
+                                        <span class="sim-name">ADHD</span>
+                                        <span class="sim-desc" id="adhd-desc">Attention differences</span>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- Motor Differences -->
+                            <div class="simulation-category">
+                                <h4>🤲 Motor Differences</h4>
+                                <div class="simulation-buttons">
+                                    <button class="simulation-btn motor" onclick="window.accessibilityLab.simulateTremor()" aria-describedby="tremor-desc">
+                                        <span class="sim-icon">🤝</span>
+                                        <span class="sim-name">Hand Tremors</span>
+                                        <span class="sim-desc" id="tremor-desc">Shaking hands</span>
+                                    </button>
+                                    
+                                    <button class="simulation-btn motor" onclick="window.accessibilityLab.simulateSpasticity()" aria-describedby="spasticity-desc">
+                                        <span class="sim-icon">💪</span>
+                                        <span class="sim-name">Spasticity</span>
+                                        <span class="sim-desc" id="spasticity-desc">Muscle stiffness</span>
+                                    </button>
+                                    
+                                    <button class="simulation-btn motor" onclick="window.accessibilityLab.simulateOneHanded()" aria-describedby="onehanded-desc">
+                                        <span class="sim-icon">✋</span>
+                                        <span class="sim-name">One-Handed</span>
+                                        <span class="sim-desc" id="onehanded-desc">Single-hand use</span>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- Sensory Differences -->
+                            <div class="simulation-category">
+                                <h4>🦻 Sensory Differences</h4>
+                                <div class="simulation-buttons">
+                                    <button class="simulation-btn sensory" onclick="window.accessibilityLab.simulateHearingLoss()" aria-describedby="hearing-desc">
+                                        <span class="sim-icon">🔇</span>
+                                        <span class="sim-name">Hearing Loss</span>
+                                        <span class="sim-desc" id="hearing-desc">Deaf/Hard of Hearing</span>
+                                    </button>
+                                    
+                                    <button class="simulation-btn sensory" onclick="window.accessibilityLab.simulateAutism()" aria-describedby="autism-desc">
+                                        <span class="sim-icon">♾️</span>
+                                        <span class="sim-name">Autism Sensory</span>
+                                        <span class="sim-desc" id="autism-desc">Sensory processing</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Control Panel -->
+                        <div class="simulation-controls">
+                            <button class="control-btn clear" onclick="window.clearAllSimulations()">
+                                <span>🛑</span> Clear All Simulations
+                            </button>
+                            <button class="control-btn help" onclick="showSimulationHelp()">
+                                <span>💡</span> How This Works
+                            </button>
+                        </div>
+                        
+                        <blockquote class="origin-story">
+                            <p>"Each simulation includes assistive tools that real users depend on daily"</p>
+                        </blockquote>
+                    </div>
+                </div>
+
                 <!-- More Innovations Grid -->
                 <div class="innovations-grid">
                     <h3 class="grid-title">More Accessibility Innovations</h3>
