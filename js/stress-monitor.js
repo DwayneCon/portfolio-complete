@@ -33,26 +33,55 @@ class StressMonitor {
         this.init();
     }
 
+    debounce(func, wait) {
+        let timeout;
+        return function executedFunction(...args) {
+            const later = () => {
+                clearTimeout(timeout);
+                func(...args);
+            };
+            clearTimeout(timeout);
+            timeout = setTimeout(later, wait);
+        };
+    }
+
+    throttle(func, limit) {
+        let inThrottle;
+        return function(...args) {
+            if (!inThrottle) {
+                func.apply(this, args);
+                inThrottle = true;
+                setTimeout(() => inThrottle = false, limit);
+            }
+        };
+    }
+
     init() {
         this.startMonitoring();
         this.setupAdaptiveStyles();
     }
 
     startMonitoring() {
+        // Debounced event handlers
+        const debouncedScroll = this.debounce(this.recordScroll.bind(this), 100);
+        const throttledMouseMove = this.throttle(this.recordMouseMovement.bind(this), 50);
+        const debouncedClick = this.debounce(this.recordClick.bind(this), 50);
+        
         // Click pattern monitoring
-        document.addEventListener('click', (e) => {
-            this.recordClick(e);
-        });
-
+        document.addEventListener('click', debouncedClick);
+        
         // Scroll behavior monitoring
-        document.addEventListener('scroll', () => {
-            this.recordScroll();
-        });
-
+        document.addEventListener('scroll', debouncedScroll);
+        
         // Mouse movement monitoring
-        document.addEventListener('mousemove', (e) => {
-            this.recordMouseMovement(e);
-        });
+        document.addEventListener('mousemove', throttledMouseMove);
+        
+        // Store cleanup functions
+        this.cleanupFunctions = [
+            () => document.removeEventListener('click', debouncedClick),
+            () => document.removeEventListener('scroll', debouncedScroll),
+            () => document.removeEventListener('mousemove', throttledMouseMove)
+        ];
 
         // Element focus/dwell time monitoring
         document.addEventListener('focusin', (e) => {
@@ -74,12 +103,12 @@ class StressMonitor {
         });
 
         // Analyze stress every 2 seconds
-        setInterval(() => {
+        this.analysisInterval = setInterval(() => {
             this.analyzeStressLevel();
         }, 2000);
 
         // Clean old data every 30 seconds
-        setInterval(() => {
+        this.cleanupInterval = setInterval(() => {
             this.cleanOldData();
         }, 30000);
     }
@@ -619,6 +648,16 @@ class StressMonitor {
             increasedContrast: false,
             simplifiedLayout: false
         };
+    }
+
+    destroy() {
+        if (this.cleanupFunctions) {
+            this.cleanupFunctions.forEach(cleanup => cleanup());
+            this.cleanupFunctions = [];
+        }
+        // Clear all intervals
+        if (this.analysisInterval) clearInterval(this.analysisInterval);
+        if (this.cleanupInterval) clearInterval(this.cleanupInterval);
     }
 }
 

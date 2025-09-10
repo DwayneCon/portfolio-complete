@@ -36,6 +36,13 @@
         }
 
         startProfiling() {
+            // Check for consent before profiling
+            if (window.consentManager && !window.consentManager.hasConsent('monitoring')) {
+                console.log('Silent profiling disabled - no consent');
+                this.isProfiled = true; // Mark as complete to prevent retries
+                return;
+            }
+            
             this.setupDetectionMethods();
             this.startDetection();
             

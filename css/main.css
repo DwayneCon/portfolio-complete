@@ -10,7 +10,7 @@
   --background: #ffffff;
   --surface: #f8f9fa;
   --text-primary: #2c3e50;
-  --text-secondary: #64748b;
+  --text-secondary: #374151;
   --border: #e1e8ed;
   
   /* Accessibility Variables */
@@ -503,8 +503,8 @@ select:focus {
 
 .adaptive-text {
   font-size: var(--text-size-large);
-  font-weight: 500;
-  color: var(--text-primary);
+  font-weight: 600;
+  color: #1a202c;
   padding: var(--space-md);
   background: rgba(76, 175, 80, 0.1);
   border-radius: 8px;
