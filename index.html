@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dwayne Concepcion - Accessibility Innovation Pioneer</title>
+    <meta name="description" content="Full-stack developer with 8 years human services experience building technology that doesn't disable. CS degree + caregiving + AI = innovation you can't get elsewhere.">
+    
+    <!-- Preload critical resources -->
+    <link rel="preload" href="css/main.css" as="style">
+    <link rel="preload" href="js/accessibility-lab.js" as="script">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/crisis-mode.css" media="(prefers-reduced-motion)" disabled>
+    
+    <!-- Progressive enhancement -->
+    <script>
+        // Immediate accessibility detection (no flash)
+        (function() {
+            const prefs = localStorage.getItem('a11y-prefs');
+            if (prefs) {
+                const parsed = JSON.parse(prefs);
+                document.documentElement.className += ' ' + Object.keys(parsed).join(' ');
+            }
+        })();
+    </script>
+    
+    <!-- Service Worker for offline functionality -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/service-worker.js');
+        }
+    </script>
+</head>
+<body>
+    <!-- Silent Accessibility Profiler (runs immediately, no intrusion) -->
+    <script src="js/silent-profiler.js"></script>
+    
+    <!-- Skip Link -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
+    <!-- Crisis Mode Trigger (Hidden but always accessible) -->
+    <div id="crisis-trigger" class="sr-only" tabindex="0" role="button" aria-label="Emergency mode - press enter three times quickly">
+        Emergency Mode
+    </div>
+
+    <!-- Entry Portal -->
+    <div id="entry-portal" class="full-viewport">
+        <header class="hero-adaptive" role="banner">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="visually-enhanced">Dwayne Concepcion</span>
+                </h1>
+                
+                <div class="typing-animation" aria-live="polite">
+                    <h2 class="rotating-text">
+                        <span class="text-cycle" data-texts='[
+                            "From supporting people with disabilities",
+                            "To building technology that doesn&apos;t disable them", 
+                            "CS degree + 8 years human services + AI augmentation",
+                            "I code with empathy you can&apos;t learn in bootcamp"
+                        ]'>From supporting people with disabilities</span>
+                    </h2>
+                </div>
+                
+                <!-- Unique Value Formula -->
+                <div class="my-formula" role="img" aria-label="Professional background equation">
+                    <div class="equation">
+                        <span class="equation-part">
+                            <span class="icon" aria-hidden="true">👨‍💻</span>
+                            <span class="text">CS Degree (2016)</span>
+                        </span>
+                        <span class="operator" aria-hidden="true">+</span>
+                        <span class="equation-part">
+                            <span class="icon" aria-hidden="true">🤝</span>
+                            <span class="text">8 Years Human Services</span>
+                        </span>
+                        <span class="operator" aria-hidden="true">+</span>
+                        <span class="equation-part">
+                            <span class="icon" aria-hidden="true">🤖</span>
+                            <span class="text">AI-Augmented Development</span>
+                        </span>
+                        <span class="operator" aria-hidden="true">=</span>
+                        <span class="equation-result">
+                            <span class="icon" aria-hidden="true">💡</span>
+                            <span class="text">Innovation You Can't Get Elsewhere</span>
+                        </span>
+                    </div>
+                </div>
+                
+                <!-- Interactive Navigation Options -->
+                <div class="try-something-new">
+                    <p class="invitation">Navigate my site your way:</p>
+                    <div class="nav-options" role="group" aria-label="Navigation methods">
+                        <button class="nav-btn pulse" data-method="voice" aria-describedby="voice-desc">
+                            <span aria-hidden="true">🎤</span> Voice
+                        </button>
+                        <button class="nav-btn" data-method="keyboard" aria-describedby="kbd-desc">
+                            <span aria-hidden="true">⌨️</span> Keyboard
+                        </button>
+                        <button class="nav-btn" data-method="eye" aria-describedby="eye-desc">
+                            <span aria-hidden="true">👁️</span> Eye Tracking
+                        </button>
+                        <button class="nav-btn" data-method="sound" aria-describedby="sound-desc">
+                            <span aria-hidden="true">🎵</span> Sound Control
+                        </button>
+                    </div>
+                    
+                    <!-- Hidden descriptions for screen readers -->
+                    <div class="sr-only">
+                        <div id="voice-desc">Voice navigation using speech recognition</div>
+                        <div id="kbd-desc">Enhanced keyboard navigation with shortcuts</div>
+                        <div id="eye-desc">Eye tracking for hands-free navigation</div>
+                        <div id="sound-desc">Sound-based interaction controls</div>
+                    </div>
+                    
+                    <p class="subtle">Or just scroll normally - I adapt to you</p>
+                </div>
+                
+                <!-- Scroll Indicator -->
+                <div class="scroll-indicator" aria-label="Scroll down to explore">
+                    <span>Scroll to explore</span>
+                    <div class="scroll-arrow" aria-hidden="true"></div>
+                </div>
+            </div>
+        </header>
+    </div>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        
+        <!-- Section 1: Live Accessibility Laboratory -->
+        <section id="innovation-lab" class="section-container">
+            <div class="content-wrapper">
+                <header class="section-header">
+                    <h2 class="section-title">Try Accessibility Features That Don't Exist Anywhere Else</h2>
+                    <p class="section-subtitle">Built from real experiences with real people who needed them</p>
+                </header>
+                
+                <!-- Stress Detection Demo -->
+                <div class="lab-feature" id="stress-detector">
+                    <h3 class="feature-title">
+                        <span aria-hidden="true">🧠</span> Stress-Adaptive Interface
+                    </h3>
+                    <div class="demo-box">
+                        <p class="feature-description">
+                            This site monitors your stress level and adapts automatically
+                        </p>
+                        <button class="demo-button" onclick="simulateStress()">
+                            Simulate Stress Response
+                        </button>
+                        
+                        <div class="monitoring-display" aria-live="polite">
+                            <h4>Currently monitoring:</h4>
+                            <ul class="metrics-list">
+                                <li>Click patterns: <span id="click-pattern" class="metric-value">Normal</span></li>
+                                <li>Scroll behavior: <span id="scroll-behavior" class="metric-value">Smooth</span></li>
+                                <li>Time on elements: <span id="hover-time" class="metric-value">Expected</span></li>
+                                <li>Navigation loops: <span id="nav-loops" class="metric-value">None</span></li>
+                            </ul>
+                        </div>
+                        
+                        <blockquote class="origin-story">
+                            <p>"Inspired by watching DCFS caseworkers in crisis trying to save critical documentation"</p>
+                        </blockquote>
+                    </div>
+                </div>
+
+                <!-- Cognitive Load Adjuster -->
+                <div class="lab-feature" id="cognitive-load">
+                    <h3 class="feature-title">
+                        <span aria-hidden="true">🎚️</span> Real-Time Cognitive Load Management
+                    </h3>
+                    <div class="demo-box">
+                        <div class="controls" role="group" aria-label="Complexity level controls">
+                            <button class="complexity-btn" data-level="simple" onclick="setComplexity('simple')">
+                                Simple Mode
+                            </button>
+                            <button class="complexity-btn active" data-level="normal" onclick="setComplexity('normal')">
+                                Normal Mode
+                            </button>
+                            <button class="complexity-btn" data-level="detailed" onclick="setComplexity('detailed')">
+                                Detailed Mode
+                            </button>
+                        </div>
+                        
+                        <p class="adaptive-text" 
+                           data-simple="I make websites easier"
+                           data-normal="I create adaptive interfaces that respond to cognitive load"
+                           data-detailed="I architect polymorphic interface systems that dynamically adjust information density based on real-time cognitive load indicators derived from user interaction patterns">
+                            I create adaptive interfaces that respond to cognitive load
+                        </p>
+                        
+                        <blockquote class="origin-story">
+                            <p>"Built after teaching adults with intellectual disabilities to navigate online banking"</p>
+                        </blockquote>
+                    </div>
+                </div>
+
+                <!-- Crisis Mode -->
+                <div class="lab-feature" id="crisis-mode">
+                    <h3 class="feature-title">
+                        <span aria-hidden="true">🆘</span> Emergency Panic Mode
+                    </h3>
+                    <div class="demo-box">
+                        <p class="feature-description">
+                            Triple-tap anywhere or press ESC 3 times
+                        </p>
+                        
+                        <button class="panic-button" onclick="activateCrisisMode()">
+                            TEST CRISIS MODE
+                        </button>
+                        
+                        <div class="explanation">
+                            <p>
+                                Immediately simplifies everything, stops all animations, 
+                                shows only essential actions, increases all sizes 3x
+                            </p>
+                        </div>
+                        
+                        <blockquote class="origin-story">
+                            <p>"Created after holding someone's hand during a medical portal emergency"</p>
+                        </blockquote>
+                    </div>
+                </div>
+
+                <!-- More Innovations Grid -->
+                <div class="innovations-grid">
+                    <h3 class="grid-title">More Accessibility Innovations</h3>
+                    <div class="lab-grid" role="group" aria-label="Additional accessibility demonstrations">
+                        <button class="innovation-btn" onclick="demo('bionic')" data-demo="bionic">
+                            Try Bionic Reading
+                        </button>
+                        <button class="innovation-btn" onclick="demo('tremor')" data-demo="tremor">
+                            Simulate Hand Tremors
+                        </button>
+                        <button class="innovation-btn" onclick="demo('dyslexia')" data-demo="dyslexia">
+                            Experience Dyslexia Mode
+                        </button>
+                        <button class="innovation-btn" onclick="demo('aphasia')" data-demo="aphasia">
+                            Experience Aphasia
+                        </button>
+                        <button class="innovation-btn" onclick="demo('voice')" data-demo="voice">
+                            Voice Navigation
+                        </button>
+                        <button class="innovation-btn" onclick="demo('morse')" data-demo="morse">
+                            Morse Code Input
+                        </button>
+                    </div>
+                    
+                    <!-- Demo Display Area -->
+                    <div class="demo-display-area" id="demo-display" style="display: none; margin-top: 24px;">
+                        <div class="demo-box">
+                            <h4 id="demo-title">Demo Active</h4>
+                            <div id="demo-content">
+                                <p>Demo content will appear here when you click a demo button above.</p>
+                            </div>
+                            <button class="demo-button" onclick="clearDemo()">Exit Demo</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: My Story -->
+        <section id="my-journey" class="section-container alternate-bg">
+            <div class="content-wrapper">
+                <header class="section-header">
+                    <h2 class="section-title">From Caregiving to Code</h2>
+                </header>
+                
+                <div class="timeline-interactive" role="img" aria-label="Career journey timeline">
+                    <div class="timeline-point" data-year="2016" tabindex="0">
+                        <div class="timeline-marker" aria-hidden="true"></div>
+                        <div class="timeline-content">
+                            <h3 class="timeline-title">Graduated CS: Programmer Analyst</h3>
+                            <p class="timeline-description">Could have gone straight to tech...</p>
+                            <div class="reveal-content" aria-label="Additional details">
+                                <p class="insight">"But I chose to understand humans first"</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-point" data-year="2016-2018" tabindex="0">
+                        <div class="timeline-marker" aria-hidden="true"></div>
+                        <div class="timeline-content">
+                            <h3 class="timeline-title">Direct Support Professional</h3>
+                            <div class="experience-details">
+                                <p><strong>What I did:</strong> Taught life skills to adults with disabilities</p>
+                                <p><strong>What I learned:</strong> Technology fails the vulnerable</p>
+                                <p><strong>What I saw:</strong> Brilliant people locked out by bad design</p>
+                            </div>
+                            <blockquote class="real-story">
+                                <p>"Watched a client cry because they couldn't pay bills online. The site required abilities they didn't have."</p>
+                            </blockquote>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-point" data-year="2018-2020" tabindex="0">
+                        <div class="timeline-marker" aria-hidden="true"></div>
+                        <div class="timeline-content">
+                            <h3 class="timeline-title">Foster Care Caseworker</h3>
+                            <div class="experience-details">
+                                <p><strong>What I did:</strong> Managed cases in SACWIS systems</p>
+                                <p><strong>What I learned:</strong> Enterprise software ignores human stress</p>
+                                <p><strong>What I saw:</strong> Critical decisions delayed by poor UX</p>
+                            </div>
+                            <blockquote class="real-story">
+                                <p>"Lost 2 hours of documentation to a timeout. That's when I decided to return to tech."</p>
+                            </blockquote>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-point" data-year="2020-2024" tabindex="0">
+                        <div class="timeline-marker" aria-hidden="true"></div>
+                        <div class="timeline-content">
+                            <h3 class="timeline-title">State of Illinois - DoIT @ DCFS</h3>
+                            <div class="experience-details">
+                                <p><strong>What I did:</strong> Technical support for DCFS systems</p>
+                                <p><strong>What I learned:</strong> How government tech fails at scale</p>
+                                <p><strong>What I built:</strong> Started creating accessibility tools</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-point current" data-year="NOW" tabindex="0">
+                        <div class="timeline-marker" aria-hidden="true"></div>
+                        <div class="timeline-content">
+                            <h3 class="timeline-title">Ready to Build Solutions</h3>
+                            <p class="timeline-description">Combining everything I've learned</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: How I Build -->
+        <section id="my-approach" class="section-container">
+            <div class="content-wrapper">
+                <header class="section-header">
+                    <h2 class="section-title">My Development Approach: Honest & Effective</h2>
+                </header>
+                
+                <div class="process-cards">
+                    <div class="process-step">
+                        <div class="step-number" aria-hidden="true">1</div>
+                        <h3 class="step-title">Problem Identification</h3>
+                        <p class="method">100% Human Experience</p>
+                        <p class="step-description">I identify problems from 8 years in the field</p>
+                        <div class="example">
+                            <strong>Example:</strong> "Seniors need password recovery that works during medical emergencies"
+                        </div>
+                    </div>
+                    
+                    <div class="process-step">
+                        <div class="step-number" aria-hidden="true">2</div>
+                        <h3 class="step-title">Solution Design</h3>
+                        <p class="method">Human-Led, AI-Informed</p>
+                        <p class="step-description">I design based on real user needs</p>
+                        <div class="example">
+                            <strong>Example:</strong> "Emergency override with trusted contact, no complex verification"
+                        </div>
+                    </div>
+                    
+                    <div class="process-step">
+                        <div class="step-number" aria-hidden="true">3</div>
+                        <h3 class="step-title">Implementation</h3>
+                        <p class="method">AI-Augmented Development</p>
+                        <div class="code-example">
+                            <pre><code>// I direct AI with context it would never have:
+"Build authentication that assumes:
+- User may be having medical emergency  
+- Hands might be shaking
+- They might be crying
+- Family member might be helping"
+
+// AI writes the code, I ensure it's human-ready</code></pre>
+                        </div>
+                        <p class="honesty">
+                            I use Claude, Copilot, and GPT-4. They write cleaner code than I could. 
+                            I provide the empathy they can't.
+                        </p>
+                    </div>
+                    
+                    <div class="process-step">
+                        <div class="step-number" aria-hidden="true">4</div>
+                        <h3 class="step-title">Testing</h3>
+                        <p class="method">100% Human Insight</p>
+                        <p class="step-description">I test like my former clients would use it</p>
+                        <div class="example">
+                            With shaking hands, tears, panic, confusion - scenarios AI can't simulate
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section-container cta-section">
+            <div class="content-wrapper">
+                <header class="section-header">
+                    <h2 class="section-title">Let's Build Technology for Everyone</h2>
+                </header>
+                
+                <div class="final-pitch">
+                    <p class="lead">You can hire another developer who writes clean code.</p>
+                    <p class="emphasis">Or you can hire someone who knows why the code matters.</p>
+                </div>
+                
+                <div class="contact-options">
+                    <div class="preferred-method">
+                        <h3>Ready to talk?</h3>
+                        <a href="mailto:dwaynecon@me.com" class="cta-button">Email Me</a>
+                        <p>I respond within 24 hours</p>
+                    </div>
+                    
+                    <div class="other-methods">
+                        <a href="https://linkedin.com/in/dwayneconcepcion" class="contact-link">LinkedIn</a>
+                        <a href="https://github.com/DwayneCon" class="contact-link">GitHub (See my empathy-driven code)</a>
+                    </div>
+                </div>
+                
+                <div class="what-im-looking-for">
+                    <h3>Ideal Opportunities</h3>
+                    <ul>
+                        <li>Teams building for underserved populations</li>
+                        <li>HealthTech, GovTech, or EdTech</li>
+                        <li>Companies that value domain expertise</li>
+                        <li>Remote or Chicago-based</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer: Visitor Report -->
+    <footer id="visitor-report" class="section-container">
+        <div class="content-wrapper">
+            <h2 class="section-title">Your Accessibility Experience</h2>
+            <div class="your-usage">
+                <p>During your visit, this site adapted to you:</p>
+                <ul id="adaptations-list" aria-live="polite">
+                    <!-- Dynamically populated -->
+                </ul>
+            </div>
+            
+            <div class="share-innovation">
+                <button class="export-btn" onclick="exportPreferences()">
+                    Export Your Accessibility Settings
+                </button>
+                <p>Use these preferences on other sites</p>
+            </div>
+            
+            <div class="built-with">
+                <p>Built with: Claude, GitHub Copilot, and 8 years of human experience</p>
+                <p class="philosophy">
+                    "I use AI to build what my former clients needed but never had."
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Loading Scripts -->
+    <script src="js/accessibility-lab.js"></script>
+    <script src="js/stress-monitor.js"></script>
+    <script src="js/voice-control.js"></script>
+    <script src="js/preference-manager.js"></script>
+    
+    <!-- Emergency handlers -->
+    <script>
+        // Emergency escape hatch - ESC x3 or triple tap
+        let escCount = 0;
+        let tapCount = 0;
+        
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                escCount++;
+                setTimeout(() => escCount = 0, 1000);
+                if (escCount >= 3) activateCrisisMode();
+            }
+        });
+        
+        document.addEventListener('click', function(e) {
+            tapCount++;
+            setTimeout(() => tapCount = 0, 500);
+            if (tapCount >= 3) activateCrisisMode();
+        });
+    </script>
+</body>
+</html>
