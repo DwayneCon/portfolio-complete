@@ -6,10 +6,34 @@
 
 class AccessibilityLab {
     constructor() {
+        this.lastScrollTime = 0;
+        this.isScrolling = false;
+        // Define the simulation container - contains simulations to lab section only
+        this.simulationContainer = document.getElementById('innovation-lab') || document.body;
+        this.initializeScrollTracking();
         this.initializeFeatures();
         this.setupEventListeners();
         this.loadPreferences();
         this.startMonitoring();
+    }
+    
+    initializeScrollTracking() {
+        let scrollTimeout;
+        
+        window.addEventListener('scroll', () => {
+            this.lastScrollTime = Date.now();
+            this.isScrolling = true;
+            
+            clearTimeout(scrollTimeout);
+            scrollTimeout = setTimeout(() => {
+                this.isScrolling = false;
+            }, 1000); // Consider scrolling stopped after 1 second
+        }, { passive: true });
+    }
+    
+    isRecentScrolling() {
+        const timeSinceScroll = Date.now() - this.lastScrollTime;
+        return this.isScrolling || timeSinceScroll < 2000; // 2 second safety window
     }
 
     initializeFeatures() {
@@ -716,7 +740,7 @@ class AccessibilityLab {
         if (tremorStyle) tremorStyle.remove();
         
         // Reset any other demo effects
-        document.body.classList.remove('dyslexia-mode', 'aphasia-mode');
+        this.simulationContainer.classList.remove('dyslexia-mode', 'aphasia-mode');
     }
 
     bionicReading() {
@@ -763,16 +787,16 @@ class AccessibilityLab {
         const tremorStyle = document.createElement('style');
         tremorStyle.id = 'tremor-simulation';
         tremorStyle.textContent = `
-            .tremor-mode {
+            #innovation-lab.tremor-mode {
                 cursor: crosshair;
             }
             
-            /* Enhanced touch targets for tremor users */
-            .tremor-mode button,
-            .tremor-mode a,
-            .tremor-mode input,
-            .tremor-mode select,
-            .tremor-mode textarea {
+            /* Enhanced touch targets for tremor users - scoped to innovation lab */
+            #innovation-lab.tremor-mode button,
+            #innovation-lab.tremor-mode a,
+            #innovation-lab.tremor-mode input,
+            #innovation-lab.tremor-mode select,
+            #innovation-lab.tremor-mode textarea {
                 min-width: 80px !important;
                 min-height: 80px !important;
                 margin: 12px !important;
@@ -787,17 +811,17 @@ class AccessibilityLab {
                 position: relative !important;
             }
             
-            .tremor-mode button:hover,
-            .tremor-mode a:hover {
+            #innovation-lab.tremor-mode button:hover,
+            #innovation-lab.tremor-mode a:hover {
                 transform: scale(1.1) !important;
                 border-color: #ff6b35 !important;
                 box-shadow: 0 6px 20px rgba(255,107,53,0.3) !important;
                 background: linear-gradient(45deg, #fff3e0, #ffffff) !important;
             }
             
-            .tremor-mode button:focus,
-            .tremor-mode a:focus,
-            .tremor-mode input:focus {
+            #innovation-lab.tremor-mode button:focus,
+            #innovation-lab.tremor-mode a:focus,
+            #innovation-lab.tremor-mode input:focus {
                 outline: 5px solid #ff6b35 !important;
                 outline-offset: 4px !important;
                 border-color: #ff6b35 !important;
@@ -972,7 +996,7 @@ class AccessibilityLab {
         `;
         
         document.head.appendChild(tremorStyle);
-        document.body.classList.add('tremor-mode');
+        this.simulationContainer.classList.add('tremor-mode');
         
         console.log('🎯 Adding tremor components...'); // Debug log
         
@@ -997,7 +1021,7 @@ class AccessibilityLab {
     disableTremorMode() {
         // Remove tremor styles and effects
         document.getElementById('tremor-simulation')?.remove();
-        document.body.classList.remove('tremor-mode', 'tremor-intensity-high');
+        this.simulationContainer.classList.remove('tremor-mode', 'tremor-intensity-high');
         
         // Remove UI elements
         document.querySelector('.tremor-intensity-indicator')?.remove();
@@ -1067,9 +1091,9 @@ class AccessibilityLab {
         }
         
         if (level === 'high') {
-            document.body.classList.add('tremor-intensity-high');
+            this.simulationContainer.classList.add('tremor-intensity-high');
         } else {
-            document.body.classList.remove('tremor-intensity-high');
+            this.simulationContainer.classList.remove('tremor-intensity-high');
         }
         
         this.announceToScreenReader(`Tremor intensity set to ${level}`);
@@ -1108,7 +1132,7 @@ class AccessibilityLab {
         
         const animateTremor = () => {
             // Simulate tremor with random small movements
-            const intensity = document.body.classList.contains('tremor-intensity-high') ? 3 : 1.5;
+            const intensity = this.simulationContainer.classList.contains('tremor-intensity-high') ? 3 : 1.5;
             tremorX += (Math.random() - 0.5) * intensity;
             tremorY += (Math.random() - 0.5) * intensity;
             
@@ -1163,15 +1187,15 @@ class AccessibilityLab {
         const dyslexiaStyle = document.createElement('style');
         dyslexiaStyle.id = 'dyslexia-mode';
         dyslexiaStyle.textContent = `
-            .dyslexia-mode {
+            #innovation-lab.dyslexia-mode {
                 font-family: 'OpenDyslexic', Arial, sans-serif !important;
                 letter-spacing: 0.1em !important;
                 word-spacing: 0.3em !important;
                 line-height: 2 !important;
             }
             
-            .dyslexia-mode p,
-            .dyslexia-mode li {
+            #innovation-lab.dyslexia-mode p,
+            #innovation-lab.dyslexia-mode li {
                 background: linear-gradient(90deg, 
                     rgba(255,255,255,1) 0%, 
                     rgba(255,255,240,1) 50%, 
@@ -1184,18 +1208,18 @@ class AccessibilityLab {
         
         if (document.getElementById('dyslexia-mode')) {
             document.getElementById('dyslexia-mode').remove();
-            document.body.classList.remove('dyslexia-mode');
+            this.simulationContainer.classList.remove('dyslexia-mode');
             this.announceToScreenReader('Dyslexia mode disabled');
         } else {
             document.head.appendChild(dyslexiaStyle);
-            document.body.classList.add('dyslexia-mode');
+            this.simulationContainer.classList.add('dyslexia-mode');
             this.announceToScreenReader('Dyslexia-friendly mode enabled');
         }
     }
 
     aphasiaMode() {
         // Simplify language and add symbols
-        const textElements = document.querySelectorAll('p, h1, h2, h3, button');
+        const textElements = this.simulationContainer.querySelectorAll('p, h1, h2, h3, button');
         
         textElements.forEach(element => {
             if (element.dataset.aphasiaSimplified) {
@@ -1587,6 +1611,12 @@ class AccessibilityLab {
     // ========== VISUAL IMPAIRMENTS ==========
     
     simulateMacularDegeneration() {
+        // Safety check - prevent accidental triggers during scrolling
+        if (this.isRecentScrolling()) {
+            console.log('🛡️ Simulation blocked - recent scrolling detected');
+            return;
+        }
+        
         console.log('👁️ Simulating macular degeneration...');
         if (document.getElementById('macular-degeneration')) {
             this.disableMacularDegeneration();
@@ -1664,6 +1694,10 @@ class AccessibilityLab {
     }
     
     simulateCataracts() {
+        if (this.isRecentScrolling()) {
+            console.log('🛡️ Simulation blocked - recent scrolling detected');
+            return;
+        }
         console.log('👁️ Simulating cataracts...');
         if (document.getElementById('cataracts-simulation')) {
             this.disableCataracts();
@@ -1737,6 +1771,10 @@ class AccessibilityLab {
     }
     
     simulateGlaucoma() {
+        if (this.isRecentScrolling()) {
+            console.log('🛡️ Simulation blocked - recent scrolling detected');
+            return;
+        }
         console.log('👁️ Simulating glaucoma (tunnel vision)...');
         if (document.getElementById('glaucoma-simulation')) {
             this.disableGlaucoma();
@@ -1817,6 +1855,10 @@ class AccessibilityLab {
     // ========== COGNITIVE DISABILITIES ==========
     
     simulateDyslexia() {
+        if (this.isRecentScrolling()) {
+            console.log('🛡️ Simulation blocked - recent scrolling detected');
+            return;
+        }
         console.log('📖 Simulating dyslexia...');
         if (document.getElementById('dyslexia-simulation')) {
             this.disableDyslexiaSimulation();
@@ -1910,7 +1952,7 @@ class AccessibilityLab {
         
         // Track mouse for reading ruler
         document.addEventListener('mousemove', (e) => {
-            if (ruler && document.body.classList.contains('dyslexia-mode')) {
+            if (ruler && this.simulationContainer.classList.contains('dyslexia-mode')) {
                 ruler.style.top = `${e.clientY - 20}px`;
             }
         });
@@ -1934,12 +1976,16 @@ class AccessibilityLab {
         document.body.classList.remove('dyslexia-mode');
         document.querySelector('.reading-ruler')?.remove();
         document.querySelector('.dyslexia-toolbar')?.remove();
-        document.body.style.background = '';
+        this.simulationContainer.style.background = '';
         document.body.style.fontSize = '';
         this.announceToScreenReader('Dyslexia simulation disabled');
     }
     
     simulateADHD() {
+        if (this.isRecentScrolling()) {
+            console.log('🛡️ Simulation blocked - recent scrolling detected');
+            return;
+        }
         console.log('🧠 Simulating ADHD experience...');
         if (document.getElementById('adhd-simulation')) {
             this.disableADHD();
@@ -2391,13 +2437,13 @@ class AccessibilityLab {
         const spasticityStyle = document.createElement('style');
         spasticityStyle.id = 'spasticity-simulation';
         spasticityStyle.textContent = `
-            .spasticity-mode * {
+            #innovation-lab.spasticity-mode * {
                 transition: none !important;
                 animation: none !important;
             }
-            .spasticity-mode button,
-            .spasticity-mode input,
-            .spasticity-mode select {
+            #innovation-lab.spasticity-mode button,
+            #innovation-lab.spasticity-mode input,
+            #innovation-lab.spasticity-mode select {
                 min-width: 120px !important;
                 min-height: 120px !important;
                 font-size: 24px !important;
@@ -2414,13 +2460,13 @@ class AccessibilityLab {
             }
         `;
         document.head.appendChild(spasticityStyle);
-        document.body.classList.add('spasticity-mode');
+        this.simulationContainer.classList.add('spasticity-mode');
         this.announceToScreenReader('Spasticity simulation enabled - buttons enlarged for muscle stiffness');
     }
 
     disableSpasticity() {
         document.getElementById('spasticity-simulation')?.remove();
-        document.body.classList.remove('spasticity-mode');
+        this.simulationContainer.classList.remove('spasticity-mode');
         this.announceToScreenReader('Spasticity simulation disabled');
     }
 
@@ -2498,12 +2544,12 @@ class AccessibilityLab {
         const fatigueStyle = document.createElement('style');
         fatigueStyle.id = 'fatigue-simulation';
         fatigueStyle.textContent = `
-            .fatigue-mode {
+            #innovation-lab.fatigue-mode {
                 filter: brightness(0.9) contrast(1.1);
             }
-            .fatigue-mode button,
-            .fatigue-mode input,
-            .fatigue-mode select {
+            #innovation-lab.fatigue-mode button,
+            #innovation-lab.fatigue-mode input,
+            #innovation-lab.fatigue-mode select {
                 min-height: 100px !important;
                 font-size: 20px !important;
                 font-weight: bold !important;
@@ -2514,7 +2560,7 @@ class AccessibilityLab {
                 background: linear-gradient(135deg, #f8f9fa, #e9ecef) !important;
                 transition: all 0.5s ease !important;
             }
-            .fatigue-mode button:hover {
+            #innovation-lab.fatigue-mode button:hover {
                 background: #9b59b6 !important;
                 color: white !important;
                 transform: scale(1.05) !important;
@@ -2533,7 +2579,7 @@ class AccessibilityLab {
             }
         `;
         document.head.appendChild(fatigueStyle);
-        document.body.classList.add('fatigue-mode');
+        this.simulationContainer.classList.add('fatigue-mode');
         
         const indicator = document.createElement('div');
         indicator.className = 'fatigue-indicator';
@@ -2546,7 +2592,7 @@ class AccessibilityLab {
 
     disableFatigue() {
         document.getElementById('fatigue-simulation')?.remove();
-        document.body.classList.remove('fatigue-mode');
+        this.simulationContainer.classList.remove('fatigue-mode');
         document.querySelector('.fatigue-indicator')?.remove();
         this.announceToScreenReader('Motor fatigue simulation disabled');
     }
@@ -2561,14 +2607,14 @@ class AccessibilityLab {
         const oneHandedStyle = document.createElement('style');
         oneHandedStyle.id = 'one-handed-simulation';
         oneHandedStyle.textContent = `
-            .one-handed-mode .complexity-btn {
+            #innovation-lab.one-handed-mode .complexity-btn {
                 display: block !important;
                 width: 100% !important;
                 margin: 10px 0 !important;
                 max-width: 300px !important;
             }
-            .one-handed-mode button,
-            .one-handed-mode input {
+            #innovation-lab.one-handed-mode button,
+            #innovation-lab.one-handed-mode input {
                 min-height: 80px !important;
                 font-size: 18px !important;
                 padding: 15px !important;
@@ -2592,7 +2638,7 @@ class AccessibilityLab {
             }
         `;
         document.head.appendChild(oneHandedStyle);
-        document.body.classList.add('one-handed-mode');
+        this.simulationContainer.classList.add('one-handed-mode');
         
         const helper = document.createElement('div');
         helper.className = 'one-handed-helper';
@@ -2604,7 +2650,7 @@ class AccessibilityLab {
 
     disableOneHanded() {
         document.getElementById('one-handed-simulation')?.remove();
-        document.body.classList.remove('one-handed-mode');
+        this.simulationContainer.classList.remove('one-handed-mode');
         document.querySelector('.one-handed-helper')?.remove();
         this.announceToScreenReader('One-handed mode disabled');
     }
@@ -3108,7 +3154,7 @@ window.testTremorSimulation = function() {
     setTimeout(() => {
         const indicator = document.querySelector('.tremor-intensity-indicator');
         const cursorElement = document.getElementById('cursor-tremor');
-        const tremorMode = document.body.classList.contains('tremor-mode');
+        const tremorMode = this.simulationContainer.classList.contains('tremor-mode');
         
         console.log('Tremor Status:');
         console.log('- Body has tremor-mode class:', tremorMode);
