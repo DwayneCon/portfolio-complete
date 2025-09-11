@@ -56,17 +56,17 @@
         <header class="hero-adaptive" role="banner">
             <div class="hero-content">
                 <h1 class="hero-title">
-                    <span class="visually-enhanced">Dwayne Concepcion</span>
+                    <span class="visually-enhanced">Dwayne Richard Concepcion</span>
                 </h1>
                 
                 <div class="typing-animation" aria-live="polite">
                     <h2 class="rotating-text">
                         <span class="text-cycle" data-texts='[
-                            "From supporting people with disabilities",
-                            "To building technology that doesn&apos;t disable them", 
-                            "CS degree + 8 years human services + AI augmentation",
-                            "I code with empathy you can&apos;t learn in bootcamp"
-                        ]'>From supporting people with disabilities</span>
+                            "Full-Stack Developer • AI/3D Innovation Specialist",
+                            "Turning messy ideas into production-ready tools", 
+                            "Bridging AI, fabrication, and real-world deliverables",
+                            "12 years experience: Government systems + Disability support + AI"
+                        ]'>Full-Stack Developer • AI/3D Innovation Specialist</span>
                     </h2>
                 </div>
                 
@@ -74,23 +74,23 @@
                 <div class="my-formula" role="img" aria-label="Professional background equation">
                     <div class="equation">
                         <span class="equation-part">
-                            <span class="icon" aria-hidden="true">👨‍💻</span>
-                            <span class="text">CS Degree (2016)</span>
+                            <span class="icon" aria-hidden="true">🎓</span>
+                            <span class="text">B.S. Computer Info Systems (2018)</span>
                         </span>
                         <span class="operator" aria-hidden="true">+</span>
                         <span class="equation-part">
-                            <span class="icon" aria-hidden="true">🤝</span>
-                            <span class="text">8 Years Human Services</span>
+                            <span class="icon" aria-hidden="true">🏛️</span>
+                            <span class="text">Government Systems (DCFS)</span>
                         </span>
                         <span class="operator" aria-hidden="true">+</span>
                         <span class="equation-part">
                             <span class="icon" aria-hidden="true">🤖</span>
-                            <span class="text">AI-Augmented Development</span>
+                            <span class="text">AI/3D Fabrication (TensorFlow.js)</span>
                         </span>
                         <span class="operator" aria-hidden="true">=</span>
                         <span class="equation-result">
-                            <span class="icon" aria-hidden="true">💡</span>
-                            <span class="text">Innovation You Can't Get Elsewhere</span>
+                            <span class="icon" aria-hidden="true">🔧</span>
+                            <span class="text">Production-Ready Innovation</span>
                         </span>
                     </div>
                 </div>
@@ -124,6 +124,30 @@
                     <p class="subtle">Or just scroll normally - I adapt to you</p>
                 </div>
                 
+                <!-- Smart Card Navigation -->
+                <div class="smart-card-nav" role="group" aria-label="Quick access to key sections">
+                    <button class="smart-card-btn" onclick="openSmartCard('innovations')" aria-describedby="innovations-desc">
+                        <span class="card-icon" aria-hidden="true">🤖</span>
+                        <span class="card-title">AI/3D Projects</span>
+                        <span class="card-preview">Aritrova platform, Grocery Planner AI, 3D→2D fabrication workflows</span>
+                    </button>
+                    <button class="smart-card-btn" onclick="openSmartCard('journey')" aria-describedby="journey-desc">
+                        <span class="card-icon" aria-hidden="true">🏛️</span>
+                        <span class="card-title">My Journey</span>
+                        <span class="card-preview">Government systems, disability support, to AI/3D innovation</span>
+                    </button>
+                    <button class="smart-card-btn" onclick="openSmartCard('approach')" aria-describedby="approach-desc">
+                        <span class="card-icon" aria-hidden="true">⚙️</span>
+                        <span class="card-title">How I Build</span>
+                        <span class="card-preview">TensorFlow.js, Electron, local AI inference, cross-platform tools</span>
+                    </button>
+                    <button class="smart-card-btn" onclick="openSmartCard('resume')" aria-describedby="resume-desc">
+                        <span class="card-icon" aria-hidden="true">📋</span>
+                        <span class="card-title">Full Resume</span>
+                        <span class="card-preview">12 years experience, technical skills, certifications, projects</span>
+                    </button>
+                </div>
+
                 <!-- Scroll Indicator -->
                 <div class="scroll-indicator" aria-label="Scroll down to explore">
                     <span>Scroll to explore</span>
@@ -144,90 +168,63 @@
                     <p class="section-subtitle">Built from real experiences with real people who needed them</p>
                 </header>
                 
-                <!-- Stress Detection Demo -->
-                <div class="lab-feature" id="stress-detector">
-                    <h3 class="feature-title">
-                        <span aria-hidden="true">🧠</span> Stress-Adaptive Interface
-                    </h3>
-                    <div class="demo-box">
-                        <p class="feature-description">
-                            This site monitors your stress level and adapts automatically
-                        </p>
-                        <button class="demo-button" onclick="simulateStress()">
-                            Simulate Stress Response
-                        </button>
-                        
-                        <div class="monitoring-display" aria-live="polite">
-                            <h4>Currently monitoring:</h4>
-                            <ul class="metrics-list">
-                                <li>Click patterns: <span id="click-pattern" class="metric-value">Normal</span></li>
-                                <li>Scroll behavior: <span id="scroll-behavior" class="metric-value">Smooth</span></li>
-                                <li>Time on elements: <span id="hover-time" class="metric-value">Expected</span></li>
-                                <li>Navigation loops: <span id="nav-loops" class="metric-value">None</span></li>
-                            </ul>
+                <!-- Accessibility Innovation Smart Cards -->
+                <div class="innovation-smart-cards">
+                    <div class="innovation-card" onclick="activateInnovation('stress-adaptive')">
+                        <div class="card-header">
+                            <span class="card-icon" aria-hidden="true">🧠</span>
+                            <h3 class="card-title">Stress-Adaptive Interface</h3>
                         </div>
-                        
-                        <blockquote class="origin-story">
-                            <p>"Inspired by watching DCFS caseworkers in crisis trying to save critical documentation"</p>
-                        </blockquote>
+                        <div class="card-content">
+                            <p class="card-description">Monitors user behavior and automatically adapts the interface during high-stress situations</p>
+                            <div class="card-why">
+                                <strong>Why it matters:</strong> DCFS caseworkers losing critical documentation during system crashes
+                            </div>
+                            <div class="card-tech">
+                                <strong>How it works:</strong> Behavioral analytics + automatic UI simplification
+                            </div>
+                        </div>
+                        <div class="card-action">
+                            <button class="card-demo-btn">Try Live Demo</button>
+                        </div>
                     </div>
-                </div>
 
-                <!-- Cognitive Load Adjuster -->
-                <div class="lab-feature" id="cognitive-load">
-                    <h3 class="feature-title">
-                        <span aria-hidden="true">🎚️</span> Real-Time Cognitive Load Management
-                    </h3>
-                    <div class="demo-box">
-                        <div class="controls" role="group" aria-label="Complexity level controls">
-                            <button class="complexity-btn" data-level="simple" onclick="setComplexity('simple')">
-                                Simple Mode
-                            </button>
-                            <button class="complexity-btn active" data-level="normal" onclick="setComplexity('normal')">
-                                Normal Mode
-                            </button>
-                            <button class="complexity-btn" data-level="detailed" onclick="setComplexity('detailed')">
-                                Detailed Mode
-                            </button>
+                    <div class="innovation-card" onclick="activateInnovation('cognitive-load')">
+                        <div class="card-header">
+                            <span class="card-icon" aria-hidden="true">🎚️</span>
+                            <h3 class="card-title">Cognitive Load Management</h3>
                         </div>
-                        
-                        <p class="adaptive-text" 
-                           data-simple="I make websites easier"
-                           data-normal="I create adaptive interfaces that respond to cognitive load"
-                           data-detailed="I architect polymorphic interface systems that dynamically adjust information density based on real-time cognitive load indicators derived from user interaction patterns">
-                            I create adaptive interfaces that respond to cognitive load
-                        </p>
-                        
-                        <blockquote class="origin-story">
-                            <p>"Built after teaching adults with intellectual disabilities to navigate online banking"</p>
-                        </blockquote>
+                        <div class="card-content">
+                            <p class="card-description">Dynamically adjusts information density based on user's cognitive capacity</p>
+                            <div class="card-why">
+                                <strong>Why it matters:</strong> Adults with intellectual disabilities struggling with complex interfaces
+                            </div>
+                            <div class="card-tech">
+                                <strong>How it works:</strong> Simple/Normal/Detailed modes + progressive disclosure
+                            </div>
+                        </div>
+                        <div class="card-action">
+                            <button class="card-demo-btn">Try Complexity Modes</button>
+                        </div>
                     </div>
-                </div>
 
-                <!-- Crisis Mode -->
-                <div class="lab-feature" id="crisis-mode">
-                    <h3 class="feature-title">
-                        <span aria-hidden="true">🆘</span> Emergency Panic Mode
-                    </h3>
-                    <div class="demo-box">
-                        <p class="feature-description">
-                            Triple-tap anywhere or press ESC 3 times
-                        </p>
-                        
-                        <button class="panic-button" onclick="activateCrisisMode()">
-                            TEST CRISIS MODE
-                        </button>
-                        
-                        <div class="explanation">
-                            <p>
-                                Immediately simplifies everything, stops all animations, 
-                                shows only essential actions, increases all sizes 3x
-                            </p>
+                    <div class="innovation-card" onclick="activateInnovation('crisis-mode')">
+                        <div class="card-header">
+                            <span class="card-icon" aria-hidden="true">🆘</span>
+                            <h3 class="card-title">Emergency Panic Mode</h3>
                         </div>
-                        
-                        <blockquote class="origin-story">
-                            <p>"Created after holding someone's hand during a medical portal emergency"</p>
-                        </blockquote>
+                        <div class="card-content">
+                            <p class="card-description">Triple-tap or triple-ESC instantly activates crisis-safe interface</p>
+                            <div class="card-why">
+                                <strong>Why it matters:</strong> Supporting someone through a medical portal emergency
+                            </div>
+                            <div class="card-tech">
+                                <strong>How it works:</strong> 3x larger targets + high contrast + animations stopped
+                            </div>
+                        </div>
+                        <div class="card-action">
+                            <button class="card-demo-btn">Test Crisis Mode</button>
+                        </div>
                     </div>
                 </div>
 
@@ -334,6 +331,18 @@
                             </button>
                             <button class="control-btn help" onclick="showSimulationHelp()">
                                 <span>💡</span> How This Works
+                            </button>
+                        </div>
+                        
+                        <!-- Resume Context Integration -->
+                        <div class="resume-context" id="simulation-context">
+                            <h4>Why These Simulations Matter</h4>
+                            <p class="context-intro">Each simulation is based on real people I supported in my 8 years of human services work:</p>
+                            <div class="context-examples" style="display: none;">
+                                <!-- Will be populated dynamically -->
+                            </div>
+                            <button class="context-toggle" onclick="toggleSimulationContext()">
+                                Show Real-World Examples
                             </button>
                         </div>
                         
@@ -579,8 +588,58 @@
         </div>
     </footer>
 
+    <!-- Floating Simulation Controls -->
+    <div id="floating-sim-controls" class="floating-controls" style="display: none;" aria-live="polite">
+        <div class="floating-controls-content">
+            <div class="active-simulation-info">
+                <span class="sim-status-icon" aria-hidden="true">⚠️</span>
+                <span class="sim-status-text">Simulation Active</span>
+                <span class="sim-name-display" id="active-sim-name"></span>
+            </div>
+            <div class="floating-controls-buttons">
+                <button class="floating-control-btn clear-sim" onclick="window.clearAllSimulations()" aria-label="Clear all accessibility simulations">
+                    <span aria-hidden="true">🛑</span> Exit
+                </button>
+                <button class="floating-control-btn toggle-controls" onclick="toggleFloatingControls()" aria-label="Minimize simulation controls">
+                    <span aria-hidden="true">−</span>
+                </button>
+            </div>
+        </div>
+        <div class="floating-controls-minimized" style="display: none;">
+            <button class="floating-control-btn expand" onclick="toggleFloatingControls()" aria-label="Expand simulation controls">
+                <span class="sim-indicator" aria-hidden="true">⚠️</span>
+                <span class="expand-text">Simulation Active</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Smart Card Modal System -->
+    <div id="smart-card-overlay" class="modal-overlay" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="smart-card-modal">
+            <header class="modal-header">
+                <h2 id="modal-title" class="modal-title">Modal Title</h2>
+                <button class="modal-close" onclick="closeSmartCard()" aria-label="Close modal">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </header>
+            <div class="modal-content" id="modal-content">
+                <!-- Dynamic content will be inserted here -->
+            </div>
+            <footer class="modal-footer">
+                <button class="modal-action-btn" id="modal-action" onclick="performModalAction()">
+                    Take Action
+                </button>
+                <button class="modal-secondary-btn" onclick="closeSmartCard()">
+                    Close
+                </button>
+            </footer>
+        </div>
+    </div>
+
     <!-- Loading Scripts -->
+    <script src="js/resume-data.js"></script>
     <script src="js/accessibility-lab.js"></script>
+    <script src="js/modal-system.js"></script>
     <script src="js/stress-monitor.js"></script>
     <script src="js/voice-control.js"></script>
     <script src="js/preference-manager.js"></script>
